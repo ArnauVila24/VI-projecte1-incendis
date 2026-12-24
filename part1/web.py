@@ -77,10 +77,9 @@ st.set_page_config(layout="wide")   # must be the first Streamlit call
 
 col_left, col_right = st.columns([3, 4])
 with col_left:
-    show_spec("Q1V1", 380)
+    show_spec("Q1V1", 500)
 with col_right:
     show_spec("Q4", 350)
 
-show_spec("Q2", 400)
-show_spec("Q3", 400)
+show_spec("Q_UNIFICAT", 800)
 

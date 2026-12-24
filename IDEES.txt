@@ -1,0 +1,9 @@
+Q4: Mapa amb dots petits de colors, obv
+	Al costat seleccionar una causa (stacked bar, per exemple) i que es ressaltin els punts d'aquella
+	Els altres, Que desapareguein o transparentin i els altres creixin lleugerament i se'ls pinti del color
+
+Q3: Mapa a l'esquerra.
+	Inicialment, colorejat per causa predominant, opacitat/blanquejat per proporció, maj absoluta o no tant
+	Al seleccionar una comarca, barchart (de costat) amb les causes. Alguna info extra maybe
+	Al escollir una segona gràfica, que el barchart passi a ser doble però amb el mateix eix (que creixin a banda i banda)
+	Per comparar millor banda i banda, afegir axis lines /número de l'agregat
