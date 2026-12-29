@@ -17,12 +17,30 @@ CLEAN_CSV = "Incendis_final.csv"
 
 AREA_COLUMNS = ["HAARBRADES", "HANOARBRAD", "SuperficieTotalForestal", "SuperficieAgricola",
                 "OtrasSuperficiesNoforestales", "SuperficieTotalNoForestal"]
-FINAL_COLUMNS = [
-    "Any", "NumeroParte", "Data Incendi", "CoordY", "CoordX", "Origen",
-    "Codi municipi", "Nom municipi", "Nom comarca", "Extinguido", "Causa", "CausaCode",
-    "HAARBRADES", "HANOARBRAD", "SuperficieTotalForestal", "FireSize", "SuperficieTotal",
-    "SuperficieAgricola", "OtrasSuperficiesNoforestales", "SuperficieTotalNoForestal", "Motivació",
-]
+# Columns of the clean table: name in the sources -> name in English
+FINAL_COLUMNS = {
+    "Any": "Year",
+    "NumeroParte": "ReportNumber",
+    "Data Incendi": "Date",
+    "CoordY": "CoordY",
+    "CoordX": "CoordX",
+    "Origen": "Source",
+    "Codi municipi": "MunicipalityCode",
+    "Nom municipi": "Municipality",
+    "Nom comarca": "Comarca",
+    "Extinguido": "ExtinguishedDate",
+    "Causa": "Cause",
+    "CausaCode": "CauseCode",
+    "HAARBRADES": "WoodedArea",
+    "HANOARBRAD": "NonWoodedArea",
+    "SuperficieTotalForestal": "TotalForestArea",
+    "FireSize": "FireSize",
+    "SuperficieTotal": "TotalArea",
+    "SuperficieAgricola": "AgriculturalArea",
+    "OtrasSuperficiesNoforestales": "OtherNonForestArea",
+    "SuperficieTotalNoForestal": "TotalNonForestArea",
+    "Motivació": "Motivation",
+}
 
 # Group code, group name, ministry codes in the group. Codes not listed here stay as they are.
 CAUSE_GROUPS = [
@@ -125,10 +143,10 @@ def build_final():
     df["FireSize"] = "Medium (1-500 ha)"
     df.loc[forest > 500, "FireSize"] = "Large (>500 ha)"
     df.loc[forest < 1, "FireSize"] = "Small (<1 ha)"
-    return df[FINAL_COLUMNS]
+    return df[list(FINAL_COLUMNS)].rename(columns=FINAL_COLUMNS)
 
 
 if not os.path.exists(CLEAN_CSV):
     build_final().to_csv(CLEAN_CSV, index=False, float_format="%.12g")
-fires = pd.read_csv(CLEAN_CSV, dtype={"Codi municipi": str, "NumeroParte": str})
+fires = pd.read_csv(CLEAN_CSV, dtype={"MunicipalityCode": str, "ReportNumber": str})
 print(f"{CLEAN_CSV}: {fires.shape[0]:,} fires, {fires.shape[1]} columns")

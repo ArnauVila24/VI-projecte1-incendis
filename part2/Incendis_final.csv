@@ -1,4 +1,4 @@
-Any,NumeroParte,Data Incendi,CoordY,CoordX,Origen,Codi municipi,Nom municipi,Nom comarca,Extinguido,Causa,CausaCode,HAARBRADES,HANOARBRAD,SuperficieTotalForestal,FireSize,SuperficieTotal,SuperficieAgricola,OtrasSuperficiesNoforestales,SuperficieTotalNoForestal,Motivació
+Year,ReportNumber,Date,CoordY,CoordX,Source,MunicipalityCode,Municipality,Comarca,ExtinguishedDate,Cause,CauseCode,WoodedArea,NonWoodedArea,TotalForestArea,FireSize,TotalArea,AgriculturalArea,OtherNonForestArea,TotalNonForestArea,Motivation
 2023,,2023-01-07T00:00:00Z,,,Generalitat,082606,Santa Perpètua de Mogoda,Vallès Occidental,2023-01-07T00:00:00Z,No Data,999,0,0,0,Small (<1 ha),0,,,0,No Data
 2023,,2023-01-10T00:00:00Z,,,Generalitat,081944,Sant Adrià de Besòs,Barcelonès,2023-01-10T00:00:00Z,No Data,999,0,0.01,0.01,Small (<1 ha),0.01,,,0,No Data
 2023,,2023-01-10T00:00:00Z,,,Generalitat,172348,Biure,Alt Empordà,2023-01-10T00:00:00Z,No Data,999,0,0,0,Small (<1 ha),0,,,0,No Data
