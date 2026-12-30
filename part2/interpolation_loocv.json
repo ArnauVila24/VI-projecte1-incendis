@@ -1,0 +1,24 @@
+{
+  "method": "IDW (k=4 nearest valid stations, p=2, eps=0.5 km)",
+  "tmax_daily_c": {
+    "n_obs": 33600,
+    "nn_mae": 2.327,
+    "nn_rmse": 3.323,
+    "idw_mae": 2.156,
+    "idw_rmse": 3.087
+  },
+  "ppt_daily_mm": {
+    "n_obs": 58400,
+    "nn_mae": 0.928,
+    "nn_rmse": 4.066,
+    "idw_mae": 0.827,
+    "idw_rmse": 3.451
+  },
+  "ppt_30d_mm": {
+    "n_obs": 58400,
+    "nn_mae": 15.198,
+    "nn_rmse": 25.428,
+    "idw_mae": 13.03,
+    "idw_rmse": 21.594
+  }
+}
