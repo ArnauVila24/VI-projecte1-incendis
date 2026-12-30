@@ -533,7 +533,7 @@ def notes(data, fires):
     recent = (no_coords & (fires["Year"] >= 2023)).sum()
     hidden = len(fires) - len(data)
     no_cause = (fires["Cause"] == "No Data").sum()
-    return [f"* {no_coords.sum():,} Of the selected fires are not on the map since we don't have coordinate data: {recent:,} of them are from 2023-2024"
+    return [f"* {no_coords.sum():,} Of the selected fires are not on the map since we don't have coordinate data: {recent:,} of them are from 2023-2024",
             f"   and {hidden - no_coords.sum():,} were removed because their coordinates are wrong (in the sea or outside Catalonia).",
             f"** The source gives no cause data for the {no_cause:,} fires of 2023 and 2024 (\"No Data\")"]
 
