@@ -29,22 +29,22 @@ os.chdir(Path(__file__).parent)         # the data files are found from any fold
 # One colour per cause, used in Q2/Q3/Q4 so "same colour = same meaning".
 # Dark red + light green: also different for colour-blind people, thanks to the brightness.
 CAUSE_COLORS = {
-    "Intencionado":                          "#A50F15",
-    "Quemas agrícolas y ganaderas":          "#8FD175",
-    "Desconocida":                           "#7F7F7F",
-    "Rayo":                                  "#0072B2",
-    "Otras causas no intencionales":         "#F28E2B",
-    "Causas por líneas eléctricas":          "#F2D600",
-    "Fumadores":                             "#7B3FA0",
-    "Incendios por maquinarias o vehículos": "#8C510A",
-    "Quemas por hogueras y barbacoas":       "#E377C2",
-    "Otras quemas accidentales":             "#17BECF",
-    "Quemas de limpieza":                    "#808000",
-    "Quema de basuras":                      "#1F2A6E",
-    "Reproducido":                           "#D2B48C",
-    "Herramientas":                          "#00695C",
-    "Escape de vertedero":                   "#000000",
-    "Causas en actividades militares":       "#CDB4F0",
+    "Intentional":                          "#A50F15",
+    "Agricultural and livestock burning":   "#8FD175",
+    "Unknown":                              "#7F7F7F",
+    "Lightning":                            "#0072B2",
+    "Other unintentional causes":           "#F28E2B",
+    "Power lines":                          "#F2D600",
+    "Smokers":                              "#7B3FA0",
+    "Machinery or vehicles":                "#8C510A",
+    "Campfires and barbecues":              "#E377C2",
+    "Other accidental burning":             "#17BECF",
+    "Clearing burns":                       "#808000",
+    "Waste burning":                        "#1F2A6E",
+    "Rekindled fire":                       "#D2B48C",
+    "Tools":                                "#00695C",
+    "Landfill escape":                      "#000000",
+    "Military activities":                  "#CDB4F0",
     "No Data":                               "#AEBFD6",   # 2023-2024: the source gives no cause
 }
 COMARQUES_FILE = "data_raw/divisions-administratives-v2r2-comarques-500000-20260120.json"

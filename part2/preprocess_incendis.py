@@ -42,20 +42,27 @@ FINAL_COLUMNS = {
     "Motivació": "Motivation",
 }
 
-# Group code, group name, ministry codes in the group. Codes not listed here stay as they are.
+# Group code, group name in English, ministry codes in the group.
 CAUSE_GROUPS = [
-    ("210", "Quemas agrícolas y ganaderas", ["210", "211", "212", "213", "214", "215", "216", "220"]),
-    ("221", "Otras quemas accidentales", ["221", "222", "230", "231", "370"]),
-    ("240", "Quemas por hogueras y barbacoas", ["240", "241", "242", "243", "244"]),
-    ("260", "Quema de basuras", ["260", "261", "262"]),
-    ("280", "Quemas de limpieza", ["280", "281", "283", "284", "285", "286"]),
-    ("290", "Otras causas no intencionales", ["290", "291", "292", "293", "294", "295", "297", "299",
-                                              "300", "301", "303", "399"]),
-    ("320", "Causas por líneas eléctricas", ["320", "321", "322", "323", "324", "325", "326", "327", "337"]),
-    ("330", "Incendios por maquinarias o vehículos", ["310", "311", "312", "330", "331", "332", "334",
-                                                      "335", "336"]),
-    ("340", "Causas en actividades militares", ["340", "341"]),
-    ("350", "Herramientas", ["350", "351", "353", "354", "360", "361", "362", "363", "364"]),
+    ("210", "Agricultural and livestock burning", ["210", "211", "212", "213", "214", "215", "216", "220"]),
+    ("221", "Other accidental burning", ["221", "222", "230", "231", "370"]),
+    ("240", "Campfires and barbecues", ["240", "241", "242", "243", "244"]),
+    ("260", "Waste burning", ["260", "261", "262"]),
+    ("280", "Clearing burns", ["280", "281", "283", "284", "285", "286"]),
+    ("290", "Other unintentional causes", ["290", "291", "292", "293", "294", "295", "297", "299",
+                                           "300", "301", "303", "399"]),
+    ("320", "Power lines", ["320", "321", "322", "323", "324", "325", "326", "327", "337"]),
+    ("330", "Machinery or vehicles", ["310", "311", "312", "330", "331", "332", "334",
+                                      "335", "336"]),
+    ("340", "Military activities", ["340", "341"]),
+    ("350", "Tools", ["350", "351", "353", "354", "360", "361", "362", "363", "364"]),
+    # not grouped, only translated
+    ("100", "Lightning", ["100"]),
+    ("250", "Smokers", ["250"]),
+    ("270", "Landfill escape", ["270"]),
+    ("400", "Intentional", ["400"]),
+    ("500", "Unknown", ["500"]),
+    ("600", "Rekindled fire", ["600"]),
 ]
 
 
@@ -98,9 +105,11 @@ def load_ministeri(noms):
 
     # Split "[250]  Fumadores" into code "250" and name "Fumadores"
     df[["CausaCode", "Causa"]] = df["Causa"].str.extract(r"^\[(\d+)\]\s*(.*?)\s*$")
-    # Join similar causes under one code and name
+    # Join similar causes under one code and name, translated to English
     for code, name, members in CAUSE_GROUPS:
         df.loc[df["CausaCode"].isin(members), ["CausaCode", "Causa"]] = [code, name]
+    unknown = set(df["CausaCode"].dropna()) - {code for code, _, _ in CAUSE_GROUPS}
+    assert not unknown, f"cause codes without a translation: {unknown}"
     return df
 
 
